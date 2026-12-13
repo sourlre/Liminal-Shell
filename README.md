@@ -4,7 +4,33 @@
 
 [中文版](README.zh-CN.md)
 
-**Status:** a minimal Phase 1 text/CLI vertical slice is implemented: Shell-owned sessions, an append-only local timeline, restart continuation, and an official-login Codex adapter. Automated tests pass, and a real two-turn Codex smoke test on Windows confirmed Shell-supplied context continuity across process restart with two separate native Codex threads. Brain switching, memory and the broader architecture below remain design. See [running and validation](docs/phase-1.md).
+**Keep the main conversation short while a side task runs for days.**
+Open a named workroom, come back after a restart, and send one chosen note
+home. Each room turn brings the last three completed home turns along with its
+own earlier drafts.
+
+```text
+Home       Release Friday ───── Move to Monday ────────┬─ Note received
+                 ↓                     ↓               ↑
+release      Draft in blue ───── Resume and revise ── Handoff
+```
+
+### Try it in a minute
+
+```sh
+python liminal.py demo
+```
+
+Python 3.11+ · offline demo · simulated replies · no login or API key.
+Install from this checkout with `python -m pip install .`, then run `liminal --help`.
+Real conversations use the official Codex CLI login.
+
+[Workroom walkthrough](docs/workrooms.md) · [Runtime and recovery](docs/phase-1.md) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
+
+**0.2.0rc1** adds text workrooms to the append-only SQLite timeline.
+The earlier Windows smoke test covered two real Codex turns across a restart.
+Workroom tests use simulated responses. The broader model switching and
+long-term memory design below is still experimental.
 
 More detailed engineering ideas, unverified integration points, and future experiments are parked in the [Chinese design notes](docs/design-notes.zh-CN.md). The README keeps only the main line we currently believe in.
 
@@ -297,4 +323,4 @@ There is no need to force it to become a product yet.
 ## Related project and attribution
 
 - **[Serein](https://github.com/Yinglianchun/Serein)** — by Chi Youyu / Yinglianchun. This is the long-term memory and conversational-continuity project we currently use, and the current implementation example for the `continuity memory layer` described above.
-- Liminal Shell contains its own architectural proposal only; the Serein name, design, and implementation belong to its original project and author.
+- Serein code is not bundled here; the Serein name, design, and implementation belong to its original project and author.
