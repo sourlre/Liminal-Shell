@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "liminal-shell"
+version = "0.2.0rc1"
+description = "A local session timeline with resumable workrooms for coding agents"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/sourlre/Liminal-Shell"
+
+[project.scripts]
+liminal = "liminal:main"
+
+[tool.setuptools]
+py-modules = ["liminal"]

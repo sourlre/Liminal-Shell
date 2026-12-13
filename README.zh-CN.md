@@ -4,7 +4,28 @@
 
 [English](README.md)
 
-**状态：** 已实现 Phase 1 最小文本 CLI 纵切片：Shell 自持 session、本地 append-only timeline、重启续接，以及复用官方登录的 Codex adapter。自动测试已通过；Windows 上的真实两轮 Codex smoke test 也已通过：同一个 Liminal session 在进程重启后，由两个不同的原生 Codex thread 接收 Shell 投射的历史并继续对话。换脑、memory 和下文的完整架构仍是设计。运行方式、验证与边界见 [Phase 1 说明](docs/phase-1.md)。
+**把长任务放进工作室，让主线只收到你选的那张纸条。**
+
+周五要发布，工作室先写了一版蓝色主题的文案。后来主线把日期改到周一。
+重新打开同名工作室，旧稿还在，新日期也跟着进来了。交回主线时，
+你可以只写一句「周一的发布文案改好了」。
+
+### 先离线试一次
+
+```sh
+python liminal.py demo
+```
+
+需要 Python 3.11 以上。演示使用模拟回复，不用登录，也不读取你的聊天库。
+在项目目录运行 `python -m pip install .` 可安装命令行工具，再用 `liminal --help` 查看命令。
+真实对话使用官方 Codex CLI 登录。
+
+[工作室使用说明](docs/workrooms.md) · [运行与恢复](docs/phase-1.md) · [参与开发](CONTRIBUTING.md) · [MIT 许可证](LICENSE)
+
+**0.2.0rc1** 在本地 SQLite 时间线上增加了文字工作室。
+每次续工带入主线最近三轮已完成的对话和工作室自己的历史。
+此前的 Windows 真机测试覆盖了两次真实 Codex 对话和重启续接。
+工作室测试使用模拟回复。下文的模型切换、长期记忆仍是设计方向。
 
 更细的工程想法、尚未验证的接口与实验清单放在 [设计笔记](docs/design-notes.zh-CN.md) 里；README 只保留已经想清楚的主线。
 
@@ -384,4 +405,4 @@ Liminal Shell 能做的是尽量保住共同世界与可传递的连续性，而
 ## 相关项目与致谢
 
 - **[Serein](https://github.com/Yinglianchun/Serein)** — 池又雨 / Yinglianchun。我们目前实际使用的长期记忆与聊天连续性项目，也是本文里 `continuity memory layer` 的当前实现示例。
-- Liminal Shell 只保存自己的架构设想；Serein 的名称、设计与实现均归其原项目与作者所有。
+- Liminal Shell 未打包 Serein 代码。Serein 的名称、设计与实现均归其原项目与作者所有。

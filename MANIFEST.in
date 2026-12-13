@@ -1,0 +1,2 @@
+include README.zh-CN.md CONTRIBUTING.md test_liminal.py test_workrooms.py
+include docs/phase-1.md docs/design-notes.zh-CN.md docs/workrooms.md

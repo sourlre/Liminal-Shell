@@ -1,5 +1,7 @@
 # Phase 1 minimal vertical slice
 
+This page records the original single-session experiment. See [workrooms](workrooms.md) for the current CLI and its additional context rules.
+
 Requires Python 3.11+ and the official Codex CLI on PATH. No Python packages,
 API keys, credential copying, UI, or server are needed.
 
@@ -14,8 +16,7 @@ python liminal.py send <session-uuid> "What marker did we agree on?"
 ```
 
 PowerShell can capture the ID with `$session = python liminal.py new`.
-`show` prints the canonical events as UTF-8 JSON lines. On Windows, if the
-terminal uses a legacy encoding, set `$env:PYTHONIOENCODING = 'utf-8'`.
+`show` prints the canonical events as UTF-8 JSON lines. The CLI also writes UTF-8 when redirected to a pipe.
 
 The default database is `~/.liminal-shell/timeline.sqlite3`. To keep everything
 in a chosen directory, put `--db ./timeline.sqlite3` **before** each command.
@@ -48,7 +49,7 @@ ordering within a session, independent of clock changes.
 ## Deliberate limits
 
 This is a text continuity experiment, not the full Phase 1 design. Claude, brain
-switching, handoff, memory, frontend, plugin runtime, native-thread resume,
+switching, native runtime handoff, memory, frontend, plugin runtime, native-thread resume,
 workspace/process ownership, tool/approval unification, compaction and a context
 delivery ledger are still design work. No A → B → A result is claimed.
 
@@ -91,7 +92,7 @@ retry after restart, failed-message exclusion and conservative transport handlin
 They do not consume subscription quota. GitHub Actions runs the suite on Windows
 and Linux with Python 3.11 and 3.14; CI never authenticates or calls Codex.
 
-For a local real-runtime check after checking out the PR branch:
+For a local real-runtime check in a checkout:
 
 ```powershell
 $env:PYTHONIOENCODING = "utf-8"
@@ -117,10 +118,9 @@ The user completed the real two-turn Codex smoke test successfully on Windows
 with Python 3.14.5 and codex-cli 0.155.1, using the existing official ChatGPT login.
 The supplied timeline records 2026-10-21 07:17:29–07:18:23 UTC.
 
-- Liminal session: `818d003c-4a0f-4a54-a054-37395a13a6ab`.
-- First native thread: `01a15d52-87cd-7c60-bfb6-136214126f63`; visible reply: `ACK`.
-- After closing and reopening PowerShell, second native thread:
-  `01a15d53-2d3f-7c11-8870-c1c5d92302ef`; visible reply: `cobalt-731`.
+- The same Liminal session was used for both turns.
+- First native thread, visible reply: `ACK`.
+- After closing and reopening PowerShell, a different native thread, visible reply: `cobalt-731`.
 - The same Liminal session retained events 1–9 in order, including both user
   messages, both visible replies, provenance, timestamps and two `turn.completed` events.
 
